@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>四人西歐 26 天｜3D 立體導覽</title>
+<meta name="description" content="2027 年 5 月四人自由行：荷蘭、比利時、盧森堡、法國、英國，27 個 3D 景點、112 站語音導覽、行程、預算與訂票清單。">
+<meta name="theme-color" content="#1f3f8f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/NotoSansTC-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+</head>
+<body class="loading home">
+<canvas id="gl" tabindex="0" aria-label="3D 場景：拖曳旋轉、滾輪或雙指縮放"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="bubble" role="status"></div>
+<div id="tip" aria-hidden="true"></div>
+
+<header id="top">
+  <button id="brand" class="plate" title="回到全景地圖"><b>四人西歐</b><i>26 天</i></button>
+  <nav id="nav" aria-label="旅行手冊">
+    <button data-p="trip">行程</button><button data-p="budget">預算</button><button data-p="book">訂票</button><button data-p="map">真實地圖</button><button data-p="set">設定</button>
+  </nav>
+  <div id="tools">
+    <button id="bEnv" class="ib" aria-expanded="false" aria-controls="env" aria-label="時間與天氣"></button>
+    <button id="bSnd" class="ib" aria-label="聲音開關"></button>
+    <button id="bMenu" class="ib" aria-label="旅行手冊"></button>
+  </div>
+</header>
+
+<section id="env" class="pop" hidden aria-label="時間與天氣">
+  <div class="row"><span>時間</span><output id="oHour"></output></div>
+  <input id="rHour" type="range" min="5.5" max="24" step="0.05" aria-label="時間">
+  <div class="seg" id="gHour"><button data-h="7">清晨</button><button data-h="11">白天</button><button data-h="20.8">黃昏</button><button data-h="22.5">夜晚</button></div>
+  <div class="row"><span>天氣</span></div>
+  <div class="seg" id="gWx"><button data-w="clear">晴</button><button data-w="cloud">陰</button><button data-w="rain">雨</button></div>
+</section>
+
+<main id="home">
+  <div class="plate big"><h1>四人西歐 26 天</h1><p>2027 年 5 月 4 日至 5 月 29 日</p></div>
+  <p class="lead">從桃園出發，五個國家、27 個 3D 景點。點地圖上的城市，或讓導覽員帶你走完全程。</p>
+  <div class="cta"><button id="bTour" class="btn y">開始自動導覽</button><button id="bTrip" class="btn">看 26 天行程</button></div>
+  <div id="board" aria-label="站別看板"></div>
+</main>
+
+<div id="hub" class="pop" hidden role="dialog" aria-label="選擇景點"></div>
+
+<aside id="dash" aria-label="現場儀表板"><button id="dashH"><span>現場儀表</span></button><div id="gauges"></div><div id="acts"></div></aside>
+
+<article id="card" aria-label="景點導覽">
+  <button id="grip" aria-label="收合或展開說明"></button>
+  <header><div class="meta"><span id="cDay"></span><span id="cCC"></span></div><h2 id="cT"></h2><p id="cEn"></p></header>
+  <div id="tabs" role="tablist"></div>
+  <div id="body"></div>
+</article>
+
+<p id="cap" aria-live="off"></p>
+<footer id="dock">
+  <ol id="dots"></ol>
+  <div class="ctl">
+    <button id="bHome" class="ib" aria-label="回到全景地圖"></button>
+    <button id="bAll" class="txt">回到全景</button>
+    <button id="bPrev" class="ib" aria-label="上一站"></button>
+    <button id="bPlay" class="ib big" aria-label="播放導覽"></button>
+    <button id="bNext" class="ib" aria-label="下一站"></button>
+    <button id="bWalk" class="txt" aria-pressed="false">步行</button>
+    <button id="bShot" class="ib" aria-label="拍照下載"></button>
+  </div>
+</footer>
+
+<dialog id="book" aria-label="旅行手冊"><div class="dh"><div id="dtabs" role="tablist"></div><button id="dx" class="ib" aria-label="關閉"></button></div><div id="db"></div></dialog>
+<div id="veil"><div class="plate big"><strong id="vT">四人西歐 26 天</strong><span id="vS">正在準備 3D 場景</span></div></div>
+<noscript>這個網站需要 JavaScript 與 WebGL 才能顯示 3D 場景。</noscript>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/Tone.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

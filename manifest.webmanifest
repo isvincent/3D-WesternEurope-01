@@ -1,0 +1,47 @@
+{
+ "name": "四人西歐 26 天 3D 立體導覽",
+ "short_name": "西歐 26 天",
+ "description": "荷比盧法英 27 個 3D 景點、語音導覽、行程與預算",
+ "lang": "zh-Hant-TW",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#dfe9f4",
+ "theme_color": "#1f3f8f",
+ "categories": [
+  "travel",
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "巴黎鐵塔",
+   "url": "./#eiffel",
+   "icons": [
+    {
+     "src": "icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

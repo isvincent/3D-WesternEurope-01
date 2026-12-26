@@ -1,0 +1,11 @@
+// 由 tools/release.py 產生，請勿手動修改
+const V = 'eu26-b868860d6b', FILES = ["css/app.css", "data/europe.json", "fonts/NotoSansTC-subset.woff2", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon.svg", "icons/maskable-512.png", "js/core/audio.js", "js/core/engine.js", "js/core/kit.js", "js/core/people.js", "js/core/physics.js", "js/core/stage.js", "js/core/textures.js", "js/data/places.js", "js/data/trip.js", "js/main.js", "js/scenes/be.js", "js/scenes/common.js", "js/scenes/fr1.js", "js/scenes/fr2.js", "js/scenes/map.js", "js/scenes/nl1.js", "js/scenes/nl2.js", "js/scenes/uk.js", "js/ui/book.js", "js/ui/icons.js", "vendor/gsap.min.js", "vendor/rapier.min.js", "vendor/three/addons/controls/OrbitControls.js", "vendor/three/addons/objects/Water.js", "vendor/three/addons/postprocessing/EffectComposer.js", "vendor/three/addons/postprocessing/FXAAPass.js", "vendor/three/addons/postprocessing/MaskPass.js", "vendor/three/addons/postprocessing/OutputPass.js", "vendor/three/addons/postprocessing/Pass.js", "vendor/three/addons/postprocessing/RenderPass.js", "vendor/three/addons/postprocessing/ShaderPass.js", "vendor/three/addons/postprocessing/UnrealBloomPass.js", "vendor/three/addons/shaders/CopyShader.js", "vendor/three/addons/shaders/FXAAShader.js", "vendor/three/addons/shaders/LuminosityHighPassShader.js", "vendor/three/addons/shaders/OutputShader.js", "vendor/three/three.module.min.js", "vendor/Tone.js", "index.html", "manifest.webmanifest"];
+self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(['./', ...FILES].map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('eu26-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  e.respondWith(caches.open(V).then(async c => {
+    const hit = await c.match(e.request, { ignoreSearch: true }); if (hit) return hit;
+    try { const r = await fetch(e.request); if (r.ok) c.put(e.request, r.clone()); return r; } catch (err) { if (e.request.mode === 'navigate') return c.match('./'); throw err; }
+  }));
+});

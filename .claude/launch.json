@@ -1,0 +1,1 @@
+{ "version": "0.0.1", "configurations": [{ "name": "europe26", "runtimeExecutable": "node", "runtimeArgs": ["tools/serve.mjs", "5370"], "port": 5370 }] }
